@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:gmsflutter/auth/data/models/login_response.dart';
 
 class StorageKeys {
   StorageKeys._();

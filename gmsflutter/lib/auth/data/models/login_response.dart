@@ -1,20 +1,49 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class LoginResponse {
 
-part 'login_response.freezed.dart';
-part 'login_response.g.dart';
+  String? token;
+  String? tokenType;
 
-@freezed
- abstract class LoginResponse with _$LoginResponse {
-  const factory LoginResponse({
-    required String token,
-    required String tokenType,
-    required int userId,
-    required String name,
-    required String email,
-    String? phone,
-    required String role,
-  }) = _LoginResponse;
+  int? userId;
+  String? name;
+  String? email;
+  String? phone;
+  String? role;
 
-  factory LoginResponse.fromJson(Map<String, dynamic> json) =>
-      _$LoginResponseFromJson(json);
+  LoginResponse({
+    this.token,
+    this.tokenType,
+    this.userId,
+    this.name,
+    this.email,
+    this.phone,
+    this.role,
+  });
+
+  LoginResponse.fromJson(Map<String, dynamic> json) {
+
+    token = json['token'];
+    tokenType = json['tokenType'];
+
+    userId = json['userId'];
+    name = json['name'];
+    email = json['email'];
+    phone = json['phone'];
+    role = json['role'];
+  }
+
+  Map<String, dynamic> toJson() {
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+
+    data['token'] = token;
+    data['tokenType'] = tokenType;
+
+    data['userId'] = userId;
+    data['name'] = name;
+    data['email'] = email;
+    data['phone'] = phone;
+    data['role'] = role;
+
+    return data;
+  }
 }

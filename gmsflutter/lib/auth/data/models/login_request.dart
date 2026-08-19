@@ -1,15 +1,25 @@
-import 'package:freezed_annotation/freezed_annotation.dart';
+class LoginRequest {
 
-part 'login_request.freezed.dart';
-part 'login_request.g.dart';
+  String? email;
+  String? password;
 
-@freezed
-abstract class LoginRequest with _$LoginRequest {
-  const factory LoginRequest({
-    required String email,
-    required String password,
-  }) = _LoginRequest;
+  LoginRequest({
+    this.email,
+    this.password,
+  });
 
-  factory LoginRequest.fromJson(Map<String, dynamic> json) =>
-      _$LoginRequestFromJson(json);
+  LoginRequest.fromJson(Map<String, dynamic> json) {
+    email = json['email'];
+    password = json['password'];
+  }
+
+  Map<String, dynamic> toJson() {
+
+    final Map<String, dynamic> data = <String, dynamic>{};
+
+    data['email'] = email;
+    data['password'] = password;
+
+    return data;
+  }
 }
