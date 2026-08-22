@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
-import 'package:gmsflutter/core/constants/api_constants.dart';
-import 'package:gmsflutter/core/network/api_client.dart';
+import 'package:gmsflutter/util/api_constants.dart';
+import 'package:gmsflutter/util/api_client.dart';
 import 'package:gmsflutter/cutting/data/models/cutting_dashboard_response.dart';
 import 'package:gmsflutter/cutting/data/models/cutting_plan_progress_response.dart';
 import 'package:gmsflutter/cutting/data/models/cutting_plan_response.dart';

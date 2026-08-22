@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:gmsflutter/service/storage_service.dart';
+import 'package:gmsflutter/util/api_constants.dart';
 
-import '../../../core/constants/api_constants.dart';
-import '../../../core/network/api_client.dart';
-import '../../../core/storage/storage_service.dart';
+
+import '../../../util/api_client.dart';
+
 import '../models/login_request.dart';
 import '../models/login_response.dart';
 

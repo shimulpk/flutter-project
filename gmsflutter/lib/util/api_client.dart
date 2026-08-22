@@ -1,7 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:gmsflutter/service/storage_service.dart';
 
-import '../constants/api_constants.dart';
-import '../storage/storage_service.dart';
+import 'api_constants.dart';
+
 
 class ApiClient {
 

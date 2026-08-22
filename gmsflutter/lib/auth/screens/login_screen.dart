@@ -62,7 +62,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
             if (user != null) {
 
-              context.go('/dashboard');
+              context.go('/cutting');
 
             }
           },
