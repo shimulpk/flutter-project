@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:gmsflutter/cutting/data/screens/production_history_details_screen.dart';
 
 import '../provider/cutting_provider.dart';
 
@@ -219,7 +220,23 @@ class _ProductionHistoryScreenState
                           BorderRadius.circular(16),
 
                           onTap: () {
-                            // Details screen next step
+                            if (item.cuttingPlanId == null ||
+                                item.date == null) {
+                              return;
+                            }
+
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => ProductionHistoryDetailsScreen(
+                                  cuttingPlanId: item.cuttingPlanId!,
+                                  cuttingPlanCode:
+                                  item.cuttingPlanCode ?? 'N/A',
+                                  styleNo:
+                                  item.styleNo ?? 'N/A',
+                                  date: item.date!,
+                                ),
+                              ),
+                            );
                           },
 
                           child: Padding(
